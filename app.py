@@ -120,7 +120,7 @@ def update_weights(vehicle):
     for u, v, k, data in G.edges(keys=True, data=True):
         # 1. Kiểm tra Cấm đường do Admin
         if (u, v, k) in banned_edges:
-            data["weight"] = float("inf")
+            data["weight"] = float("99999")
             continue
         
         # Lấy loại đường
@@ -266,7 +266,7 @@ def find_route_text():
         headers = {'User-Agent': 'RouteApp/1.0'}
         def get_latlon(query):
             search_query = f"{query}, Hanoi" 
-            url = "https://n...content-available-to-author-only...p.org/search"
+            url = "https://nominatim.openstreetmap.org/search"
             res = requests.get(url, params={'q': search_query, 'format': 'json', 'limit': 1}, headers=headers).json()
             if res: return {'lat': float(res[0]['lat']), 'lng': float(res[0]['lon'])}
             return None
